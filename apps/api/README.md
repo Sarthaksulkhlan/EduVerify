@@ -42,6 +42,14 @@ migration that re-keys stored synthetic digests and fingerprints. The upload
 fingerprint is keyed and institution-scoped; it ignores filename and CSV column
 order.
 
+## Security checks before local use
+
+- Keep the API loopback-only unless a reviewed deployment configuration is in place.
+- Set explicit HTTPS `API_ALLOWED_ORIGINS` for production; wildcard origins are rejected.
+- Use a distinct, random APAAR HMAC key per environment and keep prior keys only for a planned overlap period.
+- Confirm API responses include `no-store`, `nosniff`, frame-denial and no-referrer headers.
+- Run `pytest` and `ruff check .` from `apps/api` after changing identity, consent or authorization code.
+
 ## Local accounts and authorization
 
 There are no seeded credentials or hard-coded demo passwords. Create a local
