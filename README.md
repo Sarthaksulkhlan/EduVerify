@@ -52,18 +52,34 @@ These are evidence-backed product strengths, not claims of market exclusivity or
 ## Workflow
 
 ```mermaid
-flowchart LR
-    OP[Institution operator] --> IMPORT[Import UI]
-    IMPORT --> RECORDS[Ingest, validate and check capacity]
-    RECORDS --> REVIEW[Human duplicate review]
-    REVIEW --> TRUST[Authorization and signed verification]
+flowchart TB
+    subgraph PEOPLE[People]
+        direction LR
+        OP[Institution operator]
+        STUDENT[Student]
+        VERIFIER[External verifier]
+    end
 
-    STUDENT[Student] -->|manages consent| TRUST
-    VERIFIER[External verifier] -->|requests permitted claims| TRUST
+    subgraph WORKFLOW[Student-record workflow]
+        direction LR
+        IMPORT[Import CSV batch] --> VALIDATE[Validate records and capacity]
+        VALIDATE --> REVIEW[Review duplicate candidates]
+        REVIEW --> POLICY[Check authorization and consent]
+        POLICY --> VERIFY[Issue signed verification]
+    end
 
-    TRUST --> API[FastAPI application]
-    API <--> DB[(PostgreSQL)]
-    API --> AUDIT[Audit records]
+    subgraph PLATFORM[Platform]
+        direction LR
+        API[FastAPI application] <--> DB[(PostgreSQL)]
+        API --> AUDIT[Audit records]
+    end
+
+    OP -->|submits roster| IMPORT
+    STUDENT -->|manages consent| POLICY
+    VERIFIER -->|requests permitted claims| VERIFY
+    IMPORT --> API
+    REVIEW --> API
+    VERIFY --> API
     DEMO[Express synthetic demo] -->|mock mode| IMPORT
 ```
 
