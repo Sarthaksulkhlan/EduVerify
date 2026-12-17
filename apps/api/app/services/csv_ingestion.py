@@ -47,6 +47,8 @@ class ParsedCsv:
 def parse_csv_content(content: str) -> ParsedCsv:
     if len(content.encode("utf-8")) > MAX_CSV_BYTES:
         raise CsvStructureError("CSV exceeds the maximum upload size.")
+    if "\x00" in content:
+        raise CsvStructureError("CSV contains a prohibited control character.")
     stream = io.StringIO(content.lstrip("\ufeff"), newline="")
     try:
         reader = csv.reader(stream, strict=True)

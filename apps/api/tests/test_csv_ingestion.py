@@ -39,6 +39,11 @@ def test_csv_parser_distinguishes_structural_errors_and_refuses_aadhaar() -> Non
             "student_ref,apaar_id,aadhaar_no,full_name,dob,program_code,enrollment_year,consent_granted\n"
             "SYN-1,,123,Example,2006-01-01,CSE,2026,true\n"
         )
+    with pytest.raises(CsvStructureError, match="control character"):
+        parse_csv_content(
+            "student_ref,apaar_id,full_name,dob,program_code,enrollment_year,consent_granted\n"
+            "SYN-1,,Example\x00,2006-01-01,CSE,2026,true\n"
+        )
     with pytest.raises(CsvStructureError, match="malformed"):
         parse_csv_content(
             "student_ref,apaar_id,full_name,dob,program_code,enrollment_year,consent_granted\n"
