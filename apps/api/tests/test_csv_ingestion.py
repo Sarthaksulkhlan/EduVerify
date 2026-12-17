@@ -15,6 +15,11 @@ from app.services.csv_ingestion import (
     parse_csv_content,
     spreadsheet_safe,
 )
+from app.services.ingestion import _normalize_apaar
+
+
+def test_apaar_normalization_handles_spacing_hyphens_and_compatibility_digits() -> None:
+    assert _normalize_apaar("２345-6789 0123") == "234567890123"
 
 
 def test_csv_parser_supports_quoted_commas_quotes_and_newlines() -> None:

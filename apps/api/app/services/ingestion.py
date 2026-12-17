@@ -7,6 +7,7 @@ import io
 import json
 import logging
 import re
+import unicodedata
 import uuid
 from collections import Counter, defaultdict
 from datetime import UTC, date, datetime
@@ -55,7 +56,7 @@ ACTIVE_ENROLMENT_STATUSES = (EnrolmentStatus.ACCEPTED, EnrolmentStatus.VERIFIED)
 
 
 def _normalize_apaar(value: str | None) -> str:
-    return "" if not value else re.sub(r"[\s-]", "", value)
+    return "" if not value else re.sub(r"[\s-]", "", unicodedata.normalize("NFKC", value))
 
 
 def _parse_bool(value: str | None, *, default: bool | None = None) -> bool | None:
