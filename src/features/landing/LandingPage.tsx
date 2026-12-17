@@ -20,6 +20,7 @@ import { WeaveLogo } from '../../components/ui/WeaveLogo';
 import { TypewriterHeadline } from '../../components/ui/PortalEnhancements';
 import { HeroBackgroundCanvas } from './components/HeroBackgroundCanvas';
 import { LivePipelineStrata } from './components/LivePipelineStrata';
+import { WorkflowNetwork } from './components/WorkflowNetwork';
 
 const STRUCTURAL_CONTEXT_PILLARS = [
   {
@@ -562,10 +563,13 @@ export const LandingPage: React.FC = () => {
                 const isActive = activeWorkflowStage === idx;
                 const isPassed = idx <= activeWorkflowStage;
                 return (
-                  <li
-                    key={item.step}
-                    onClick={() => setActiveWorkflowStage(idx)}
-                    className={`rounded-xl p-5 flex flex-col justify-between relative transition-all duration-300 cursor-pointer border ${
+                  <li key={item.step}>
+                    <button
+                      type="button"
+                      onClick={() => setActiveWorkflowStage(idx)}
+                      aria-pressed={isActive}
+                      aria-label={`Focus workflow stage ${idx + 1}: ${item.title}`}
+                      className={`w-full min-h-full rounded-xl p-5 flex flex-col justify-between relative text-left transition-all duration-300 cursor-pointer border ${
                       isActive
                         ? 'bg-[#FFFDF9] border-[#23201B] shadow-md -translate-y-0.5'
                         : 'bg-[#FFFDF8]/85 border-[#E4DED2] hover:border-[#B88938]'
@@ -599,10 +603,13 @@ export const LandingPage: React.FC = () => {
                         {isActive && <Zap className="w-3.5 h-3.5 text-[#B88938]" />}
                       </div>
                     </div>
+                    </button>
                   </li>
                 );
               })}
             </ol>
+
+            <WorkflowNetwork activeIndex={activeWorkflowStage} playing={workflowPlaying} />
 
             {/* Live Stage Execution Telemetry Console */}
             <div className="mt-6 p-4 rounded-xl bg-[#1E1B17] text-[#F5EFE2] border border-[#383229] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
