@@ -59,6 +59,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         started = time.perf_counter()
         response = await call_next(request)
         response.headers["X-Request-ID"] = request.state.request_id
+        # API responses can carry sensitive student-record metadata. These headers are
+        # deliberately applied at the service boundary rather than relying on a proxy.
+        response.headers.setdefault("Cache-Control", "no-store")
+        response.headers.setdefault("Pragma", "no-cache")
+        response.headers.setdefault("X-Content-Type-Options", "nosniff")
+        response.headers.setdefault("Referrer-Policy", "no-referrer")
+        response.headers.setdefault("Permissions-Policy", "geolocation=(), microphone=(), camera=()")
         logger.info(
             "request_complete request_id=%s method=%s path=%s status=%s duration_ms=%d",
             request.state.request_id,
