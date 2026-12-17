@@ -21,6 +21,11 @@ from app.services.duplicate_detection import (
 )
 
 
+def test_apaar_key_version_rejects_unsafe_labels() -> None:
+    with pytest.raises(ValueError, match="APAAR_HMAC_KEY_VERSION"):
+        Settings(apaar_hmac_key_version="version / one")
+
+
 def _record(
     name: str,
     dob: str | None,

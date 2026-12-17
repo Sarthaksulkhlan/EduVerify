@@ -71,6 +71,14 @@ class Settings(BaseSettings):
             raise ValueError("API_PORT must be between 1 and 65535")
         return value
 
+    @field_validator("apaar_hmac_key_version")
+    @classmethod
+    def validate_apaar_key_version(cls, value: str) -> str:
+        normalized = value.strip()
+        if not normalized or len(normalized) > 64 or not normalized.replace("-", "").replace("_", "").isalnum():
+            raise ValueError("APAAR_HMAC_KEY_VERSION must be a short alphanumeric version label")
+        return normalized
+
     @property
     def cors_origins(self) -> list[str]:
         return [origin.strip() for origin in self.api_allowed_origins.split(",") if origin.strip()]
