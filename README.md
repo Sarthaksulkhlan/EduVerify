@@ -17,6 +17,10 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache_2.0-54606e" alt="Apache License 2.0"></a>
 </p>
 
+<p align="center">
+  <a href="https://gitdiagram.com/sarthaksulkhlan/eduverify?utm_source=readme&utm_medium=badge"><img src="https://gitdiagram.com/diagram-badge.svg" alt="Architecture diagram"></a>
+</p>
+
 ## Overview
 
 **EduVerify connects student record ingestion, explainable validation, duplicate investigation, intake monitoring and consent-scoped record checks.** Built around **SIH26263**, it explores how institutions, students and regulators can work from accountable enrolment data.
