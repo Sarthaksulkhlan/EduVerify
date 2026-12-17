@@ -30,6 +30,19 @@ The application is branded **EduVerify**. Internal modules, package names and ea
 > [!IMPORTANT]
 > This is a **synthetic-data prototype with a partially integrated persistent backend**. FastAPI implements real authentication and Ed25519 record-check signing, while the Express demo uses simulated sessions and signatures. Several portal actions still use browser-local fixtures. No official APAAR, DigiLocker or AICTE connectivity is implemented. Use synthetic records only.
 
+[![EduVerify architecture diagram: institution operators use import, duplicate-review and audit interfaces; students use the portal and verification interface; record operations and trust services connect to the API and PostgreSQL persistence layer.](docs/assets/eduverify-architecture-diagram.png)](https://gitdiagram.com/sarthaksulkhlan/eduverify?utm_source=readme&utm_medium=picture)
+
+[Explore the interactive architecture diagram](https://gitdiagram.com/sarthaksulkhlan/eduverify?utm_source=readme&utm_medium=picture) — select the image or this link to inspect the live repository diagram.
+
+<details>
+<summary>Text description of the architecture diagram</summary>
+
+Institution operators submit rosters through the Import UI, review duplicate candidates in the Duplicate review UI, and inspect activity through the Audit and assistant UI. Students access the Student portal, inspect records, and view verification tokens. External verifiers request claims through the verification flow.
+
+The user interfaces connect to record operations: ingestion endpoints parse CSV files, persist import records, run duplicate detection, and open review cases. The system's trust and verification services apply authorization policy and consent rules, write audit records, and issue signed verification results. These services read from and write to the API application and PostgreSQL persistence layer; an Express server supplies the demo mode.
+
+</details>
+
 ## Product preview
 
 ![EduVerify public landing page, captured from the deployed website](docs/assets/eduverify-home.png)
