@@ -90,6 +90,13 @@ def test_protected_identity_endpoints_reject_missing_bearer_without_database() -
         assert response.headers["www-authenticate"] == "Bearer"
 
 
+def test_api_responses_disable_sensitive_record_caching() -> None:
+    response = TestClient(create_app()).get("/health")
+    assert response.headers["cache-control"] == "no-store"
+    assert response.headers["x-content-type-options"] == "nosniff"
+    assert response.headers["referrer-policy"] == "no-referrer"
+
+
 def test_fastapi_openapi_marks_identity_routes_as_bearer_protected() -> None:
     schema = create_app().openapi()
     schemes = schema["components"]["securitySchemes"]
