@@ -30,6 +30,8 @@ The application is branded **EduVerify**. Internal modules, package names and ea
 > [!IMPORTANT]
 > This is a **synthetic-data prototype with a partially integrated persistent backend**. FastAPI implements real authentication and Ed25519 record-check signing, while the Express demo uses simulated sessions and signatures. Several portal actions still use browser-local fixtures. No official APAAR, DigiLocker or AICTE connectivity is implemented. Use synthetic records only.
 
+See the [APAAR readiness boundary](docs/12-apaar-readiness-boundary.md) for the protections implemented locally and the authorization required before any official integration.
+
 ## Product preview
 
 ![EduVerify public landing page, captured from the deployed website](docs/assets/eduverify-home.png)
