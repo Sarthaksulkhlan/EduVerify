@@ -51,9 +51,45 @@ These are evidence-backed product strengths, not claims of market exclusivity or
 
 ## Workflow
 
-[![EduVerify workflow preview: institution operators submit student-record batches, validation and duplicate review run before consent-scoped, signed verification.](docs/assets/eduverify-architecture-diagram.png)](https://eduverify-eight.vercel.app/#how-it-works)
+```mermaid
+flowchart TB
+    OP[Institution operator] -->|submits a synthetic CSV batch| IMPORT[Import UI]
+    IMPORT --> INGEST[FastAPI ingestion endpoints]
 
-**[Open the live workflow](https://eduverify-eight.vercel.app/#how-it-works)** — select a stage, use the back/next controls, or pause the animated flow. The interactive view follows the project’s actual submission, validation, review, and signed-verification path.
+    subgraph RECORDS[Record operations]
+        INGEST --> PARSE[CSV parser]
+        PARSE --> VALIDATE[Deterministic validation]
+        VALIDATE --> CAPACITY[Approved-intake checks]
+        VALIDATE --> DUPLICATES[Duplicate detection]
+        DUPLICATES --> REVIEW[Human review cases]
+    end
+
+    subgraph TRUST[Trust and verification]
+        STUDENT[Student portal] -->|manages consent| CONSENT[Consent endpoints]
+        REVIEW -->|eligible record| POLICY[Authorization policy]
+        CONSENT --> POLICY
+        VERIFIER[External verifier] -->|requests permitted claims| VERIFY[Signed verification]
+        POLICY --> VERIFY
+        VERIFY --> AUDIT[Audit records]
+    end
+
+    subgraph PLATFORM[API and persistence]
+        API[FastAPI application]
+        DB[(PostgreSQL)]
+        DEMO[Express synthetic demo]
+    end
+
+    INGEST --> API
+    VALIDATE --> API
+    REVIEW --> API
+    POLICY --> API
+    VERIFY --> API
+    AUDIT --> API
+    API <--> DB
+    DEMO -->|mock-mode API| IMPORT
+```
+
+GitHub renders this as an interactive diagram: use its controls to pan, zoom, and inspect the connected workflow. The [live application workflow](https://eduverify-eight.vercel.app/#how-it-works) additionally animates the same four operational stages.
 
 <details>
 <summary>Text description of the workflow</summary>
