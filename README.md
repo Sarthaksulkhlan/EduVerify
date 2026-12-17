@@ -52,41 +52,19 @@ These are evidence-backed product strengths, not claims of market exclusivity or
 ## Workflow
 
 ```mermaid
-flowchart TB
-    OP[Institution operator] -->|submits a synthetic CSV batch| IMPORT[Import UI]
-    IMPORT --> INGEST[FastAPI ingestion endpoints]
+flowchart LR
+    OP[Institution operator] --> IMPORT[Import UI]
+    IMPORT --> RECORDS[Ingest, validate and check capacity]
+    RECORDS --> REVIEW[Human duplicate review]
+    REVIEW --> TRUST[Authorization and signed verification]
 
-    subgraph RECORDS[Record operations]
-        INGEST --> PARSE[CSV parser]
-        PARSE --> VALIDATE[Deterministic validation]
-        VALIDATE --> CAPACITY[Approved-intake checks]
-        VALIDATE --> DUPLICATES[Duplicate detection]
-        DUPLICATES --> REVIEW[Human review cases]
-    end
+    STUDENT[Student] -->|manages consent| TRUST
+    VERIFIER[External verifier] -->|requests permitted claims| TRUST
 
-    subgraph TRUST[Trust and verification]
-        STUDENT[Student portal] -->|manages consent| CONSENT[Consent endpoints]
-        REVIEW -->|eligible record| POLICY[Authorization policy]
-        CONSENT --> POLICY
-        VERIFIER[External verifier] -->|requests permitted claims| VERIFY[Signed verification]
-        POLICY --> VERIFY
-        VERIFY --> AUDIT[Audit records]
-    end
-
-    subgraph PLATFORM[API and persistence]
-        API[FastAPI application]
-        DB[(PostgreSQL)]
-        DEMO[Express synthetic demo]
-    end
-
-    INGEST --> API
-    VALIDATE --> API
-    REVIEW --> API
-    POLICY --> API
-    VERIFY --> API
-    AUDIT --> API
-    API <--> DB
-    DEMO -->|mock-mode API| IMPORT
+    TRUST --> API[FastAPI application]
+    API <--> DB[(PostgreSQL)]
+    API --> AUDIT[Audit records]
+    DEMO[Express synthetic demo] -->|mock mode| IMPORT
 ```
 
 GitHub renders this as an interactive diagram: use its controls to pan, zoom, and inspect the connected workflow. The [live application workflow](https://eduverify-eight.vercel.app/#how-it-works) additionally animates the same four operational stages.
