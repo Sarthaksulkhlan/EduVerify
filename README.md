@@ -51,7 +51,16 @@ These are evidence-backed product strengths, not claims of market exclusivity or
 
 ## Workflow
 
-![EduVerify workflow: import, validate, commit, investigate and release consent-scoped claims](docs/assets/eduverify-workflow.svg)
+[![EduVerify workflow preview: institution operators submit student-record batches, validation and duplicate review run before consent-scoped, signed verification.](docs/assets/eduverify-architecture-diagram.png)](https://eduverify-eight.vercel.app/#how-it-works)
+
+**[Open the live workflow](https://eduverify-eight.vercel.app/#how-it-works)** — select a stage, use the back/next controls, or pause the animated flow. The interactive view follows the project’s actual submission, validation, review, and signed-verification path.
+
+<details>
+<summary>Text description of the workflow</summary>
+
+Institution operators submit a structured student-record CSV batch. The import service parses the file, validates required fields and approved-intake capacity, then saves eligible records. Potential duplicates become human-review cases rather than automatic rejection. With authorization and student consent, an external verifier can request a signed, minimal-disclosure record check. Audit records capture the important actions across the workflow.
+
+</details>
 
 1. **Import:** submit a synthetic CSV in an institution context.
 2. **Validate:** inspect row-level errors, warnings and review findings.
