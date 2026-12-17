@@ -94,6 +94,7 @@ def test_api_responses_disable_sensitive_record_caching() -> None:
     response = TestClient(create_app()).get("/health")
     assert response.headers["cache-control"] == "no-store"
     assert response.headers["x-content-type-options"] == "nosniff"
+    assert response.headers["x-frame-options"] == "DENY"
     assert response.headers["referrer-policy"] == "no-referrer"
 
 
